@@ -7,7 +7,7 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
-        
+        this.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = bulletSpeed;
     }
 
     void Update()
@@ -15,11 +15,13 @@ public class Bullet : MonoBehaviour
         
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.transform.CompareTag("Enemy"))
         {
             collision.gameObject.GetComponent<Enemy>().TakeDamage(damage);
         }
+
+        Destroy(this.gameObject);
     }
 }

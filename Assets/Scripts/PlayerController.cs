@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PlayerController : Singleton<PlayerController>
 {
+    public int lives;
     [SerializeField] float moveSpeed;
     [SerializeField] Transform firingPoint;
     [SerializeField] GameObject bullet;
@@ -35,5 +36,11 @@ public class PlayerController : Singleton<PlayerController>
     void Shoot()
     {
         Instantiate(bullet, firingPoint);
+    }
+
+    public void GetHit()
+    {
+        lives--;
+        UIandGameManager.Instance.playerLivesDirty = true;
     }
 }

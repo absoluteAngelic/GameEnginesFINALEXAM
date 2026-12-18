@@ -24,12 +24,14 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
+        UIandGameManager.Instance.score += 30;
+        UIandGameManager.Instance.scoreDirty = true;
         Destroy(this.gameObject);
     }
 
     public void TakeDamage(int dmg)
     {
-        this.gameObject.GetComponent<SpriteRenderer>().color = new Color(255, 146, 146);
+        this.gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 0.5725f, 0.5725f);
         health -= dmg;
     }
 
@@ -38,6 +40,11 @@ public class Enemy : MonoBehaviour
         if (collision.transform.CompareTag("SideBoundary"))
         {
             StartCoroutine(EnemyGroupManager.Instance.SideBoundaryHit());
+        }
+
+        if (collision.transform.CompareTag("Player"))
+        {
+            UIandGameManager.Instance.Lose();
         }
     }
 }

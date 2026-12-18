@@ -6,6 +6,7 @@ TagManager:
   tags:
   - SideBoundary
   - Enemy
+  - TopBoundary
   layers:
   - Default
   - TransparentFX
