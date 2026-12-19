@@ -35,7 +35,9 @@ public class PlayerController : Singleton<PlayerController>
 
     void Shoot()
     {
-        Instantiate(bullet, firingPoint);
+        Bullet tempBullet = BulletPool.Instance.Pool.Get();
+        tempBullet.SetSpeed();
+        tempBullet.transform.position = firingPoint.transform.position;
     }
 
     public void GetHit()

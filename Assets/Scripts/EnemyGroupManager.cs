@@ -16,11 +16,6 @@ public class EnemyGroupManager : Singleton<EnemyGroupManager>
         DownAndSwapDirection();
     }
 
-    void Update()
-    {
-
-    }
-
     public IEnumerator SideBoundaryHit()
     {
         if (sideBoundaryHitReady)

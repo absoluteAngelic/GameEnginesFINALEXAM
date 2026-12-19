@@ -1,13 +1,15 @@
 using UnityEngine;
+using UnityEngine.Pool;
 
 public class Bullet : MonoBehaviour
 {
     [SerializeField] float bulletSpeed;
     [SerializeField] int damage;
+    public IObjectPool<Bullet> Pool { get; set; }
 
     void Start()
     {
-        this.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = bulletSpeed;
+        SetSpeed();
     }
 
     void Update()
@@ -22,6 +24,11 @@ public class Bullet : MonoBehaviour
             collision.gameObject.GetComponent<Enemy>().TakeDamage(damage);
         }
 
-        Destroy(this.gameObject);
+        Pool.Release(this);
+    }
+
+    public void SetSpeed()
+    {
+        this.gameObject.GetComponent<Rigidbody2D>().linearVelocityY = bulletSpeed;
     }
 }

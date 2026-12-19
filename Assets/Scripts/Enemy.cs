@@ -3,22 +3,23 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] int health;
+    bool healthDirty;
 
     private void Awake()
     {
         EnemyGroupManager.Instance.enemyList.Add(this);
     }
 
-    void Start()
-    {
-        
-    }
-
     void Update()
     {
-        if (health <= 0)
+        if (healthDirty)
         {
-            Die();
+            healthDirty = false;
+
+            if (health <= 0)
+            {
+                Die();
+            }
         }
     }
 
@@ -32,6 +33,7 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(int dmg)
     {
+        healthDirty = true;
         this.gameObject.GetComponent<SpriteRenderer>().color = new Color(1f, 0.5725f, 0.5725f);
         health -= dmg;
     }
