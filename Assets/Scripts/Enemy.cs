@@ -24,6 +24,7 @@ public class Enemy : MonoBehaviour
 
     void Die()
     {
+        EnemyGroupManager.Instance.enemyList.Remove(this);
         UIandGameManager.Instance.score += 30;
         UIandGameManager.Instance.scoreDirty = true;
         Destroy(this.gameObject);

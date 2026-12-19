@@ -1,16 +1,13 @@
 using UnityEngine;
 
-public class BaseFactory : MonoBehaviour
+public abstract class BaseFactory : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] GameObject objToSpawn;
+
     void Start()
     {
-        
+        Spawn(objToSpawn);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public abstract void Spawn(GameObject objToSpawn);
 }
