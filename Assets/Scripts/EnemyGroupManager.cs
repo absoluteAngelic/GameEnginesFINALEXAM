@@ -11,9 +11,24 @@ public class EnemyGroupManager : Singleton<EnemyGroupManager>
     [SerializeField] float sideBoundaryHitCooldown;
     bool sideBoundaryHitReady = true;
 
+    [SerializeField] int startDelay;
+    float startTimer;
+    bool didFirstCall;
+
     void Start()
     {
         DownAndSwapDirection();
+    }
+
+    private void Update()
+    {
+        startTimer += Time.deltaTime;
+
+        if (startTimer >= startDelay && !didFirstCall)
+        {
+            didFirstCall = true;
+            DownAndSwapDirection();
+        }
     }
 
     public IEnumerator SideBoundaryHit()
@@ -32,6 +47,9 @@ public class EnemyGroupManager : Singleton<EnemyGroupManager>
 
     void DownAndSwapDirection()
     {
+        Debug.Log("downandswapdirection");
+        Debug.Log(enemyList.Count);
+
         movingLeft = !movingLeft;
 
         foreach (Enemy enemy in enemyList)

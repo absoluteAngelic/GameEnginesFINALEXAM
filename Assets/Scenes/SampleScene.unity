@@ -1307,6 +1307,7 @@ MonoBehaviour:
   moveSpeed: 3
   distanceToNextRow: 0.9
   sideBoundaryHitCooldown: 0.3
+  startDelay: 1
 --- !u!4 &1079291551
 Transform:
   m_ObjectHideFlags: 0
